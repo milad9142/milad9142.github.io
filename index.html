@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Milad | Personal Website</title>
+
     <meta name="description" content="Welcome to Milad's personal website. Connect with me on Telegram and Instagram.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,8 +14,7 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
         * {
@@ -24,7 +25,8 @@
             user-select: none;
         }
 
-        html, body {
+        html,
+        body {
             width: 100%;
             min-height: 100%;
         }
@@ -49,7 +51,7 @@
             font-family: 'Exo 2', sans-serif;
         }
 
-        /* Background */
+        /* Background Glow */
 
         .background-glow {
             position: fixed;
@@ -59,6 +61,7 @@
             filter: blur(130px);
             opacity: 0.17;
             pointer-events: none;
+            z-index: 0;
         }
 
         .glow-one {
@@ -73,24 +76,37 @@
             right: -100px;
         }
 
+        /* Interactive Background */
+
+        #particle-background {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
         /* Main Container */
 
         .container {
             position: relative;
+            z-index: 2;
+
             width: 100%;
             max-width: 430px;
             padding: 55px 30px;
+
             text-align: center;
 
-            background: rgba(255,255,255,0.045);
-            border: 1px solid rgba(255,255,255,0.11);
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 255, 255, 0.11);
             border-radius: 30px;
 
             backdrop-filter: blur(25px);
             -webkit-backdrop-filter: blur(25px);
 
-            box-shadow:
-                0 25px 80px rgba(0,0,0,0.4);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
 
             animation: appear 1s ease forwards;
         }
@@ -120,17 +136,15 @@
 
             border-radius: 50%;
 
-            background:
-                linear-gradient(
-                    145deg,
-                    #292934,
-                    #111116
-                );
+            background: linear-gradient(
+                145deg,
+                #292934,
+                #111116
+            );
 
-            border: 1px solid rgba(255,255,255,0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
 
-            box-shadow:
-                0 0 35px rgba(255,255,255,0.06);
+            box-shadow: 0 0 35px rgba(255, 255, 255, 0.06);
         }
 
         .profile-icon i {
@@ -148,7 +162,7 @@
         }
 
         .subtitle {
-            color: rgba(255,255,255,0.55);
+            color: rgba(255, 255, 255, 0.55);
             font-size: 14px;
             letter-spacing: 1px;
             margin-bottom: 38px;
@@ -179,8 +193,8 @@
             font-weight: 600;
             letter-spacing: 0.5px;
 
-            background: rgba(255,255,255,0.055);
-            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 17px;
 
             transition:
@@ -196,26 +210,26 @@
 
         .social-btn:hover {
             transform: translateY(-4px);
-            background: rgba(255,255,255,0.11);
-            border-color: rgba(255,255,255,0.3);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            background: rgba(255, 255, 255, 0.11);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
         .telegram:hover {
-            box-shadow: 0 10px 30px rgba(36,161,222,0.13);
-            border-color: rgba(36,161,222,0.5);
+            box-shadow: 0 10px 30px rgba(36, 161, 222, 0.13);
+            border-color: rgba(36, 161, 222, 0.5);
         }
 
         .instagram:hover {
-            box-shadow: 0 10px 30px rgba(225,48,108,0.13);
-            border-color: rgba(225,48,108,0.5);
+            box-shadow: 0 10px 30px rgba(225, 48, 108, 0.13);
+            border-color: rgba(225, 48, 108, 0.5);
         }
 
         /* Footer */
 
         .footer {
             margin-top: 35px;
-            color: rgba(255,255,255,0.3);
+            color: rgba(255, 255, 255, 0.3);
             font-size: 11px;
             letter-spacing: 1px;
         }
@@ -246,25 +260,50 @@
             }
         }
 
-        /* Disable image dragging */
+        /* Disable Image Dragging */
 
         img {
             -webkit-user-drag: none;
             user-drag: none;
         }
 
-        a, button {
+        a,
+        button {
             outline: none;
             -webkit-tap-highlight-color: transparent;
         }
 
+        a:focus-visible {
+            outline: 2px solid rgba(255, 255, 255, 0.45);
+            outline-offset: 4px;
+        }
+
+        /* Reduced Motion */
+
+        @media (prefers-reduced-motion: reduce) {
+            .container {
+                animation: none;
+            }
+
+            .social-btn {
+                transition: none;
+            }
+        }
     </style>
 </head>
 
 <body>
 
+    <!-- Background Glow -->
+
     <div class="background-glow glow-one"></div>
     <div class="background-glow glow-two"></div>
+
+    <!-- Interactive Particle Canvas -->
+
+    <canvas id="particle-background" aria-hidden="true"></canvas>
+
+    <!-- Main Content -->
 
     <main class="container">
 
@@ -307,6 +346,216 @@
         </div>
 
     </main>
+
+    <!-- Interactive Background Script -->
+
+<script>
+(() => {
+
+    const canvas = document.getElementById("particle-background");
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width, height;
+    let particles = [];
+    let animationId;
+
+    const isMobile = window.innerWidth <= 768;
+
+    const COUNT = isMobile ? 55 : 110;
+    const CONNECTION = 140;
+    const MOUSE_RADIUS = 190;
+
+    const mouse = {
+        x: -1000,
+        y: -1000,
+        active: false
+    };
+
+    function resize() {
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    class Particle {
+
+        constructor() {
+
+            this.x = Math.random() * width;
+            this.y = Math.random() * height;
+
+            this.vx = (Math.random() - 0.5) * 1.6;
+            this.vy = (Math.random() - 0.5) * 1.6;
+
+            this.radius = Math.random() * 1.8 + 1;
+            this.alpha = Math.random() * 0.4 + 0.4;
+        }
+
+        update() {
+
+            this.x += this.vx;
+            this.y += this.vy;
+
+            if (this.x < 0 || this.x > width) {
+                this.vx *= -1;
+            }
+
+            if (this.y < 0 || this.y > height) {
+                this.vy *= -1;
+            }
+
+            if (mouse.active) {
+
+                const dx = this.x - mouse.x;
+                const dy = this.y - mouse.y;
+
+                const distance = Math.hypot(dx, dy);
+
+                if (distance < MOUSE_RADIUS && distance > 0) {
+
+                    const force = (MOUSE_RADIUS - distance) / MOUSE_RADIUS;
+
+                    this.x += (dx / distance) * force * 3.5;
+                    this.y += (dy / distance) * force * 3.5;
+                }
+            }
+        }
+
+        draw() {
+
+            ctx.beginPath();
+
+            ctx.arc(
+                this.x,
+                this.y,
+                this.radius,
+                0,
+                Math.PI * 2
+            );
+
+            ctx.fillStyle = `rgba(185, 175, 255, ${this.alpha})`;
+
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = "rgba(140, 120, 255, 0.8)";
+
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+        }
+    }
+
+    function createParticles() {
+
+        particles = [];
+
+        for (let i = 0; i < COUNT; i++) {
+            particles.push(new Particle());
+        }
+    }
+
+    function drawConnections() {
+
+        for (let i = 0; i < particles.length; i++) {
+
+            for (let j = i + 1; j < particles.length; j++) {
+
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+
+                const distance = Math.hypot(dx, dy);
+
+                if (distance < CONNECTION) {
+
+                    const opacity = (1 - distance / CONNECTION) * 0.3;
+
+                    ctx.beginPath();
+
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+
+                    ctx.strokeStyle = `rgba(155, 140, 255, ${opacity})`;
+                    ctx.lineWidth = 0.8;
+
+                    ctx.stroke();
+                }
+            }
+        }
+    }
+
+    function animate() {
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (const particle of particles) {
+            particle.update();
+            particle.draw();
+        }
+
+        drawConnections();
+
+        animationId = requestAnimationFrame(animate);
+    }
+
+    function movePointer(e) {
+
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+    }
+
+    window.addEventListener("pointermove", movePointer, {
+        passive: true
+    });
+
+    window.addEventListener("pointerdown", movePointer, {
+        passive: true
+    });
+
+    window.addEventListener("pointerleave", () => {
+        mouse.active = false;
+    });
+
+    window.addEventListener("pointerup", () => {
+        if (isMobile) mouse.active = false;
+    });
+
+    window.addEventListener("resize", () => {
+        resize();
+        createParticles();
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", () => {
+
+        if (document.hidden) {
+
+            cancelAnimationFrame(animationId);
+
+        } else {
+
+            animate();
+
+        }
+    });
+
+    resize();
+    createParticles();
+    animate();
+
+})();
+</script>
 
 </body>
 </html>
