@@ -16,6 +16,11 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
+
+
     <style>
 * {
     margin: 0;
@@ -364,6 +369,52 @@ a:focus-visible {
         border: 1px solid rgba(255, 255, 255, 0.12);
     }
 }
+
+.monoton-regular {
+    font-family: "Monoton", sans-serif !important;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.social-btn {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    animation: rgb-shadow 8s ease-in-out infinite;
+}
+
+.social-btn::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(
+        120deg,
+        #ff0055,
+        #a000ff,
+        #008cff,
+        #00ffc8,
+        #ffcc00,
+        #ff0055
+    );
+    background-size: 300% 300%;
+    filter: blur(17px);
+    opacity: 0.55;
+    animation: rgb-colors 8s ease infinite;
+    pointer-events: none;
+}
+
+@keyframes rgb-colors {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes rgb-shadow {
+    0%, 100% { box-shadow: 0 0 12px rgba(255, 0, 85, 0.15); }
+    50% { box-shadow: 0 0 18px rgba(0, 180, 255, 0.18); }
+}
     </style>
 </head>
 
@@ -386,7 +437,7 @@ a:focus-visible {
             <i class="fa-solid fa-user"></i>
         </div>
 
-        <h1>Milad</h1>
+        <h1 class="monoton-regular">MILAD</h1>
 
         <p class="subtitle">
             Welcome to my personal space
