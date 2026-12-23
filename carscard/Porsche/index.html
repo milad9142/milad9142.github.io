@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+    
+    <title>Cars Card Porsche models | Explore Car Brands and Logos</title>
+
+    <meta name="description" content="Discover Cars Card, an automotive gallery featuring popular car brands, logos, and car pictures from around the world. Explore BMW, Mercedes-Benz, Ferrari, Lamborghini, Volvo and more.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Cars Card">
+    <meta property="og:title" content="Cars Card | Explore Car Brands">
+    <meta property="og:description" content="Explore famous car brands, logos, and automotive photos from around the world.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://milad1385-ops.github.io/carscard/">
+
+    <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTd2TWUQSEb5NaDUXVXU86nr2pL7y9w4oXXIpfSX1P0wYUxHLqQhmdidVmn&s=10>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Material Symbols -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+
+    <meta name="google-site-verification" content="7tTKXOEe8bDjEgckjhxCedJpJcXKEP9llV0sabslx0I" />
+    
+    <style>
+        
+/* =========================
+   CarsCard - Complete CSS
+   ========================= */
+
+/* Hide Scrollbar */
+::-webkit-scrollbar { display: none; }
+html { scrollbar-width: none; -ms-overflow-style: none; }
+
+/* Body */
+body {
+    background-color: #000;
+    color: #fff;
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Exo 2", sans-serif;
+    transition: background-color .4s ease, color .4s ease;
+}
+
+/* Navbar */
+.navbar {
+    width: calc(100% - 40px);
+    height: 80px;
+    margin: 20px auto;
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+    background: rgba(255,255,255,.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    box-sizing: border-box;
+    transition: background-color .4s ease, border .4s ease;
+}
+.navbar .bitcount-single {
+    font-family: "Syncopate", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    color: white;
+    margin: 0;
+    font-optical-sizing: auto;
+    transition: opacity .3s ease;
+}
+body.light-mode .navbar .bitcount-single { color: #111; }
+.navbar.menu-open .bitcount-single { opacity: 0; pointer-events: none; }
+
+/* Theme button */
+.my-btn {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 50%;
+    background: rgba(255,255,255,.06);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+.my-btn:hover { background: rgba(255,255,255,.15); transform: scale(1.08); }
+.my-btn:active { transform: scale(.95); }
+
+/* Material Icons */
+.material-symbols-rounded {
+    font-family: "Material Symbols Rounded";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 32px;
+    display: inline-block;
+    line-height: 1;
+    white-space: nowrap;
+    direction: ltr;
+    font-feature-settings: "liga";
+    -webkit-font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Light mode */
+body.light-mode { background-color: #f5f5f5; color: #111; }
+body.light-mode .navbar { background: rgba(0,0,0,.05); border-color: rgba(0,0,0,.1); }
+body.light-mode .my-btn { background: rgba(0,0,0,.06); color: #111; border-color: rgba(0,0,0,.1); }
+body.light-mode .my-btn:hover { background: rgba(0,0,0,.12); }
+
+/* Main */
+main {
+    padding: 0 30px;
+    padding-bottom: 110px;
+    box-sizing: border-box;
+}
+
+/* Search bar */
+@property --light-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+.search-bar {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(500px, calc(100% - 32px));
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px 0 22px;
+    box-sizing: border-box;
+    border-radius: 50px;
+    background: rgba(255,255,255,.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid transparent;
+    overflow: hidden;
+    isolation: isolate;
+    z-index: 2000;
+}
+.search-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(
+        from var(--light-angle),
+        transparent 0%, transparent 33%,
+        rgba(255,255,255,.2) 36%, white 40%,
+        rgba(255,255,255,.2) 44%, transparent 47%,
+        transparent 73%, rgba(255,255,255,.2) 76%,
+        white 80%, rgba(255,255,255,.2) 84%,
+        transparent 87%, transparent 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: border-spin 4s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+@keyframes border-spin { to { --light-angle: 360deg; } }
+
+.search-bar input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-family: "Exo 2", sans-serif;
+    font-size: 16px;
+    position: relative;
+    z-index: 2;
+}
+.search-bar input::placeholder { color: rgba(255,255,255,.5); }
+.search-bar button {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: .3s;
+    position: relative;
+    z-index: 2;
+}
+.search-bar button:hover { background: rgba(255,255,255,.2); transform: scale(1.05); }
+.search-bar button:active { transform: scale(.95); }
+body.light-mode .search-bar { background: rgba(255,255,255,.15); border-color: rgba(0,0,0,.1); }
+body.light-mode .search-bar input { color: #111; }
+body.light-mode .search-bar input::placeholder { color: rgba(0,0,0,.5); }
+body.light-mode .search-bar button { color: #111; background: rgba(0,0,0,.06); border-color: rgba(0,0,0,.1); }
+
+/* Gallery */
+.gallery { margin-top: 40px; }
+.gallery-title { font-size: 28px; margin-bottom: 25px; }
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+.album-item {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.08);
+    transition: transform .3s ease;
+}
+.album-item:hover { transform: translateY(-5px); }
+.album-item > img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+.album-item h3 { padding: 0 15px; margin-top: 10px; margin-bottom: 10px; }
+body.light-mode .album-item { background: rgba(0,0,0,.04); border-color: rgba(0,0,0,.1); }
+
+/* Country filters */
+.logo { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; }
+.country-bar {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 10px 0 20px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.country-bar::-webkit-scrollbar { display: none; }
+.country-btn {
+    flex-shrink: 0;
+    padding: 10px 22px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    color: white;
+    font-family: "Exo 2", sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+.country-btn:hover { background: rgba(255,255,255,.15); }
+.country-btn.active { background: white; color: black; border-color: white; }
+body.light-mode .country-btn { background: rgba(0,0,0,.05); color: #111; border-color: rgba(0,0,0,.1); }
+body.light-mode .country-btn.active { background: #111; color: white; border-color: #111; }
+
+/* Car card title and brand logo
+   Name stays anchored on the left; logo stays anchored on the right,
+   regardless of whether the name is English or Persian. */
+.album-item .car-title {
+    display: block;
+    direction: ltr;
+    width: 100%;
+    height: 40px;
+    position: relative;
+    box-sizing: border-box;
+    overflow: visible;
+    transform: translateY(2px);
+}
+.album-item .car-title h3 {
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%) !important;
+    margin: 0;
+    padding: 0;
+    font-family: "Orbitron", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: left;
+    flex-shrink: 0;
+}
+.album-item .car-title img.car-logo {
+    all: unset;
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%) !important;
+    width: 35px !important;
+    height: 35px !important;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    margin: 0 !important;
+}
+
+/* Brand logo expanding menu */
+.brand-menu-wrap { display: flex; align-items: center; position: relative; flex-shrink: 0; }
+.brand-logo-btn {
+    position: relative;
+    z-index: 2;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.brand-logo-btn .logo { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; }
+.brand-menu {
+    position: absolute;
+    top: 0;
+    left: 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 0;
+    height: 50px;
+    padding: 0;
+    box-sizing: border-box;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-radius: 50px;
+    background: rgba(255,255,255,.08);
+    z-index: 1;
+    transition: width .4s ease, opacity .3s ease, padding .4s ease;
+}
+.navbar.menu-open .brand-menu { width: 135px; padding: 5px 5px 5px 45px; opacity: 1; }
+.menu-icon-btn {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,.06);
+    color: white;
+    cursor: pointer;
+}
+body.light-mode .brand-menu { background: rgba(0,0,0,.06); }
+body.light-mode .menu-icon-btn { color: #111; background: rgba(0,0,0,.05); }
+
+/* Mobile */
+@media (max-width: 600px) {
+    .navbar {
+        width: calc(100% - 24px);
+        height: 65px;
+        margin: 12px auto;
+        padding: 0 15px;
+        border-radius: 20px;
+    }
+    .navbar .bitcount-single { font-size: 24px; }
+    .my-btn { width: 44px; height: 44px; }
+    .material-symbols-rounded { font-size: 28px; }
+    main { padding: 0 16px; padding-bottom: 100px; }
+    .search-bar { bottom: 18px; height: 55px; padding-left: 18px; }
+    .search-bar button { width: 40px; height: 40px; }
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .album-item > img { height: 160px; }
+    .brand-logo-btn, .brand-logo-btn .logo { width: 44px; height: 44px; }
+    .navbar.menu-open .brand-menu { height: 40px; width: 125px; left: 10px; }
+    .brand-menu { top: 50%; transform: translateY(-50%); }
+    .menu-icon-btn { width: 36px; height: 36px; }
+}
+
+.menu-icon-btn {
+    text-decoration: none !important;
+}
+
+.album-item .car-title img.volvo-logo {
+    width: 130px !important;
+    height: 130px !important;
+    transform: translateY(-67px) translateX(0px) !important;
+}
+
+.album-item .car-title img.bugatti-logo {
+    width: 60px !important;
+    height: 60px !important;
+    transform: translateY(-30px) translateX(0px) !important;
+}
+
+.album-item .car-title img.aston-martin-logo {
+    width: 60px !important;
+    height: 60px !important;
+    transform: translateY(-30px) translateX(0px) !important;
+}
+
+.album-item .car-title img.toyota-logo {
+    width: 50px !important;
+    height: 50px !important;
+    transform: translateY(-25px) translateX(0px) !important;
+}
+
+.album-item .car-title img.subaru-logo {
+    width: 80px !important;
+    height: 80px !important;
+    transform: translateY(-33px) translateX(10px) !important;
+}
+
+.album-item .car-title img.volkswagen-logo {
+    width: 75px !important;
+    height: 75px !important;
+    transform: translateY(-40px) translateX(18px) !important;
+}
+
+.album-item .car-title img.dodge-logo {
+    width: 100px !important;
+    height: 100px !important;
+    transform: translateY(-50px) translateX(5px) !important;
+}
+
+.album-item .car-title img.chevrolet-logo {
+    width: 75px !important;
+    height: 75px !important;
+    transform: translateY(-38px) translateX(0px) !important;
+}
+
+.album-item .car-title img.hyundai-logo {
+    width: 65px !important;
+    height: 65px !important;
+    transform: translateY(-32px) translateX(0px) !important;
+}
+
+.album-item .car-title img.byd-logo {
+    width: 70px !important;
+    height: 70px !important;
+    transform: translateY(-35px) translateX(0px) !important;
+}
+
+.album-item .car-title img.kia-logo {
+    width: 80px !important;
+    height: 80px !important;
+    transform: translateY(-40px) translateX(6px) !important;
+}
+
+.album-item .car-title img.audi-logo {
+    width: 90px !important;
+    height: 90px !important;
+    transform: translateY(-45px) translateX(10px) !important;
+}
+
+.album-item .car-title img.lexus-logo {
+    width: 50px !important;
+    height: 50px !important;
+    transform: translateY(-25px) translateX(2px) !important;
+}
+
+.album-item .car-title img.nissan-logo {
+    width: 42px !important;
+    height: 42px !important;
+    transform: translateY(-22px) translateX(2px) !important;
+}
+
+.album-item .car-title img.land-rover-logo {
+    width: 60px !important;
+    height: 60px !important;
+    transform: translateY(-32px) translateX(0px) !important;
+}
+
+.album-item .car-title img.pagani-logo {
+    width: 120px !important;
+    height: 120px !important;
+    transform: translateY(-61px) translateX(30px) !important;
+}
+
+.album-item .car-title img.honda-logo {
+    width: 45px !important;
+    height: 45px !important;
+    transform: translateY(-23px) translateX(0px) !important;
+}
+
+.album-item .car-title img.jeep-logo {
+    width: 60px !important;
+    height: 60px !important;
+    transform: translateY(-30px) translateX(0px) !important;
+}
+
+.album-item .car-title img.mazda-logo {
+    width: 70px !important;
+    height: 70px !important;
+    transform: translateY(-36px) translateX(13px) !important;
+}
+
+.album-item .car-title img.bentley-logo {
+    width: 75px !important;
+    height: 75px !important;
+    transform: translateY(-38px) translateX(2px) !important;
+}
+
+.album-item .car-title img.cadillac-logo {
+    width: 75px !important;
+    height: 75px !important;
+    transform: translateY(-38px) translateX(2px) !important;
+}
+
+.album-item .car-title img.jaguar-logo {
+    width: 75px !important;
+    height: 75px !important;
+    transform: translateY(-38px) translateX(2px) !important;
+}
+
+.album-item .car-title img.ford-logo {
+    width: 78px !important;
+    height: 78px !important;
+    transform: translateY(-40px) translateX(1px) !important;
+}
+
+.album-item .car-title img.lotus-logo {
+    width: 65px !important;
+    height: 65px !important;
+    transform: translateY(-34px) translateX(16px) !important;
+}
+
+.album-item .car-title img.mini-logo {
+    width: 70px !important;
+    height: 70px !important;
+    transform: translateY(-36px) translateX(3px) !important;
+}
+
+.album-item .car-title img.renault-logo {
+    width: 60px !important;
+    height: 60px !important;
+    transform: translateY(-32px) translateX(15px) !important;
+}
+
+.country-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: -30px;
+    transform: none;
+}
+
+.brand-heading {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+
+    font-family: "Orbitron", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 5px;
+
+    color: #fff;
+
+    text-shadow:
+        0 0 5px rgba(255,255,255,0.8),
+        0 0 12px rgba(255,255,255,0.6),
+        0 0 25px rgba(255,255,255,0.4);
+
+    animation: bmwGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes bmwGlow {
+    from {
+        text-shadow:
+            0 0 5px rgba(255,255,255,0.4),
+            0 0 12px rgba(255,255,255,0.2);
+    }
+
+    to {
+        text-shadow:
+            0 0 8px rgba(255,255,255,0.9),
+            0 0 20px rgba(255,255,255,0.7),
+            0 0 35px rgba(255,255,255,0.5);
+    }
+}
+
+a.album-item,
+a.album-item:visited,
+a.album-item:hover,
+a.album-item:active {
+    color: inherit;
+    text-decoration: none;
+}
+
+.car-date {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: "Exo 2", sans-serif;
+    font-size: 15px;
+    color: inherit;
+    opacity: 0.7;
+}
+
+/* BMW heading - Light Mode */
+body.light-mode .brand-heading {
+    color: #111 !important;
+
+    text-shadow:
+        0 0 5px rgba(0, 0, 0, 0.7),
+        0 0 12px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(0, 0, 0, 0.3);
+
+    animation: bmwGlowLight 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes bmwGlowLight {
+    from {
+        text-shadow:
+            0 0 5px rgba(0, 0, 0, 0.3),
+            0 0 12px rgba(0, 0, 0, 0.2);
+    }
+
+    to {
+        text-shadow:
+            0 0 8px rgba(0, 0, 0, 0.8),
+            0 0 20px rgba(0, 0, 0, 0.6),
+            0 0 35px rgba(0, 0, 0, 0.4);
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+<header class="navbar">
+
+    <div class="brand-menu-wrap">
+
+        <!-- Logo Button -->
+        <button class="brand-logo-btn" id="brand-menu-toggle">
+            <img class="logo"
+                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTd2TWUQSEb5NaDUXVXU86nr2pL7y9w4oXXIpfSX1P0wYUxHLqQhmdidVmn&s=10"
+                 alt="Logo">
+        </button>
+
+        <!-- Animated Menu -->
+        <div class="brand-menu" id="brand-menu">
+
+            <button class="menu-icon-btn" title="Language">
+                <span class="material-symbols-rounded">language</span>
+            </button>
+
+            <a href="tg://resolve?domain=GT1rs"
+   class="menu-icon-btn"
+   title="About Us">
+    <span class="material-symbols-rounded">info</span>
+</a>
+
+        </div>
+
+    </div>
+
+    <!-- Website Title -->
+    <h1 class="bitcount-single">CARS CARD</h1>
+
+    <!-- Theme Button -->
+    <button class="my-btn" id="theme-toggle" aria-label="Toggle theme">
+        <span class="material-symbols-rounded">clear_day</span>
+    </button>
+
+</header>
+
+    <!-- Theme Script -->
+    <script>
+        const themeBtn = document.getElementById("theme-toggle");
+        const themeIcon = themeBtn.querySelector(".material-symbols-rounded");
+
+        themeBtn.addEventListener("click", () => {
+            document.body.classList.toggle("light-mode");
+
+            if (document.body.classList.contains("light-mode")) {
+                themeIcon.textContent = "dark_mode";
+            } else {
+                themeIcon.textContent = "clear_day";
+            }
+        });
+
+        const navbar = document.querySelector(".navbar");
+    const logoToggle = document.getElementById("brand-menu-toggle");
+
+    logoToggle.addEventListener("click", () => {
+        navbar.classList.toggle("menu-open");
+    });
+
+    </script>
+
+    <!-- Main Content -->
+    <main>
+
+        <section class="gallery">
+
+            <div class="country-bar">
+    <h2 class="brand-heading">Porsche models</h2>
+</div>
+
+    <div class="gallery-grid">
+
+        <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEjyNPCGqz-YC515m7Hah_ZKGildo73Sln869AO7y_-j9FmtvIA5AAA4I&s=10" alt="Porsche 911">
+            <div class="car-title">
+            <h3 data-fa="911" data-en="911">911</h3>
+        <span class="car-date" data-search-ignore>2020</span>
+        </div>
+        </div>
+
+        <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOa46Y2u0eiWucjHyLEXnqpFc1XH-QlAgmO6h13E3lovQta7S-he5y2Ho&s=10" alt="Porsche Cayenne">
+            <div class="car-title">
+            <h3 data-fa="کاین" data-en="Cayenne">Cayenne</h3>
+        <span class="car-date" data-search-ignore>2026</span>
+        </div>
+        </div>
+
+        <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8sYt_FsUL5V0B7cPEUnicwqsG4NE5S-kBcbD63sxsn0EtdaJ1P4rg_cQP&s=10" alt="Porsche Macan">
+            <div class="car-title">
+            <h3 data-fa="ماکان" data-en="Macan">Macan</h3>
+        <span class="car-date" data-search-ignore>2026</span>
+        </div>
+        </div>
+
+        <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFHttnCCg5nPzK-sgzBQvzyqJIZyVjMpEM94bOLo-4d5cKsKnq7jxUip2-&s=10" alt="Porsche Panamera">
+            <div class="car-title">
+            <h3 data-fa="پانامرا" data-en="Panamera">Panamera</h3>
+        <span class="car-date" data-search-ignore>2017</span>
+        </div>
+        </div>
+
+        <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI6KZXFIOssRZYGULActQt4G_rwbADZib6EDMgqlVaxZhMZeUcHLAfLMLc&s=10" alt="Porsche Taycan">
+            <div class="car-title">
+            <h3 data-fa="تایکان" data-en="Taycan">Taycan</h3>
+        <span class="car-date" data-search-ignore>2025</span>
+        </div>
+        </div>
+
+        <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0HvnyQTOGvLKpURk5i2iX-zhkf6fyoGbgM3gjnpmy5VtYrgPq2PxYdxU&s=10" alt="Porsche Boxster">
+            <div class="car-title">
+            <h3 data-fa="باکستر" data-en="Boxster">Boxster</h3>
+        <span class="car-date" data-search-ignore>2020</span>
+        </div>
+        </div>
+
+        <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQypNvAoef3vv19IadXU_GL0WmEwuvWnbS6Y-noW5wd6G0dAEIptAlFJoU&s=10" alt="Porsche Cayman">
+            <div class="car-title">
+            <h3 data-fa="کایمن" data-en="Cayman">Cayman</h3>
+        <span class="car-date" data-search-ignore>2021</span>
+        </div>
+        </div>
+
+        <div class="album-item">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoe5rWczEM1Aq9QVqh-DfUALBYLtTgJyz8-O7BUnrVIquMeOdtHFprUVQ&s=10" alt="Porsche Spyder">
+
+            <div class="car-title">
+                <h3 data-fa="918 اسپایدر" data-en="918 Spyder">918 Spyder</h3>
+
+                <span class="car-date" data-search-ignore>2015</span>
+            </div>
+        </div>
+
+        <div class="album-item">
+            <img src="https://cdn.rmsothebys.com/e/d/5/f/a/8/ed5fa8bec83d3950b746cd04ffedb0cb7b94c5ae.webp" alt="Porsche Carrera GT">
+
+            <div class="car-title">
+                <h3 data-fa="کررا جی تی" data-en="Carrera GT">Carrera GT</h3>
+
+                <span class="car-date" data-search-ignore>2005</span>
+            </div>
+        </div>
+
+
+    </div>
+</section>
+    </main>
+
+    <form class="search-bar" id="site-search">
+
+    <input type="text" id="search-input" placeholder="Search anything..." autocomplete="off">
+
+    <button type="submit" aria-label="Search">
+        <span class="material-symbols-rounded">search</span>
+    </button>
+
+</form>
+
+<script>
+    
+const searchForm = document.getElementById("site-search");
+const searchInput = document.getElementById("search-input");
+
+const content = document.querySelectorAll(
+    "main > h1, main > h2, main > h3, main > p, .album-item"
+);
+
+searchForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+    filterContent();
+});
+
+searchInput.addEventListener("input", filterContent);
+
+function filterContent() {
+    const query = searchInput.value.trim().toLowerCase();
+
+    content.forEach(element => {
+
+        let text = "";
+
+        if (element.classList.contains("album-item")) {
+
+            const searchableElements = element.querySelectorAll(
+                "h3, h4, p, [data-fa], [data-en]"
+            );
+
+            text = Array.from(searchableElements)
+                .filter(el => !el.closest("[data-search-ignore]"))
+                .map(el => {
+                    return [
+                        el.textContent,
+                        el.dataset.fa || "",
+                        el.dataset.en || ""
+                    ].join(" ");
+                })
+                .join(" ");
+
+        } else {
+            text = element.textContent;
+        }
+
+        element.style.display =
+            text.toLowerCase().includes(query) ? "" : "none";
+    });
+}
+
+
+    
+
+
+const languageBtn = document.querySelector(".menu-icon-btn[title='Language']");
+
+let currentLanguage = "en";
+
+languageBtn.addEventListener("click", () => {
+
+    currentLanguage = currentLanguage === "en" ? "fa" : "en";
+
+    document.querySelectorAll(".car-title h3").forEach(title => {
+        title.textContent = title.dataset[currentLanguage];
+    });
+
+});
+
+</script>
+
+</body>
+</html>
