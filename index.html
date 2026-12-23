@@ -17,278 +17,340 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-            user-select: none;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
 
-        html,
-        body {
-            width: 100%;
-            min-height: 100%;
-        }
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow-x: hidden;
-            padding: 25px;
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 25px;
 
-            background:
-                radial-gradient(
-                    circle at 50% 35%,
-                    rgba(65, 65, 85, 0.18),
-                    transparent 55%
-                ),
-                #08080b;
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(65, 65, 85, 0.18),
+            transparent 55%
+        ),
+        #08080b;
 
-            color: #fff;
-            font-family: 'Exo 2', sans-serif;
-        }
+    color: #fff;
+    font-family: 'Exo 2', sans-serif;
+}
 
-        /* Background Glow */
+/* Background Glow */
 
-        .background-glow {
-            position: fixed;
-            width: 350px;
-            height: 350px;
-            border-radius: 50%;
-            filter: blur(130px);
-            opacity: 0.17;
-            pointer-events: none;
-            z-index: 0;
-        }
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(130px);
+    opacity: 0.17;
+    pointer-events: none;
+    z-index: 0;
+}
 
-        .glow-one {
-            background: #6546a5;
-            top: -150px;
-            left: -100px;
-        }
+.glow-one {
+    background: #6546a5;
+    top: -150px;
+    left: -100px;
+}
 
-        .glow-two {
-            background: #315d8c;
-            bottom: -170px;
-            right: -100px;
-        }
+.glow-two {
+    background: #315d8c;
+    bottom: -170px;
+    right: -100px;
+}
 
-        /* Interactive Background */
+/* Interactive Background */
 
-        #particle-background {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
+#particle-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
 
-        /* Main Container */
+/* Main iOS Glass Container */
 
-        .container {
-            position: relative;
-            z-index: 2;
+.container {
 
-            width: 100%;
-            max-width: 430px;
-            padding: 55px 30px;
+    width: min(420px, calc(100% - 40px));
+    min-height: 320px;
+    padding: 40px 30px;
+    box-sizing: border-box;
 
-            text-align: center;
 
-            background: rgba(255, 255, 255, 0.045);
-            border: 1px solid rgba(255, 255, 255, 0.11);
-            border-radius: 30px;
+    position: relative;
+    z-index: 2;
 
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
+    background: rgba(255, 255, 255, 0.015);
 
-            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px) saturate(190%) contrast(115%);
+    -webkit-backdrop-filter: blur(2px) saturate(190%) contrast(115%);
 
-            animation: appear 1s ease forwards;
-        }
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 30px;
 
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(25px);
-            }
+    box-shadow:
+        0 8px 35px rgba(0, 0, 0, 0.12),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.08);
 
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+    overflow: hidden;
+}
 
-        /* Profile */
+/* بازتاب نور روی شیشه */
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
 
-        .profile-icon {
-            width: 105px;
-            height: 105px;
-            margin: 0 auto 25px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.12),
+        transparent 35%,
+        transparent 70%,
+        rgba(255, 255, 255, 0.04)
+    );
+}
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
+/* محتویات بالای لایه شیشه */
+.container > * {
+    position: relative;
+    z-index: 1;
+}
 
-            border-radius: 50%;
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
 
-            background: linear-gradient(
-                145deg,
-                #292934,
-                #111116
-            );
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-            border: 1px solid rgba(255, 255, 255, 0.2);
+/* Profile */
 
-            box-shadow: 0 0 35px rgba(255, 255, 255, 0.06);
-        }
+.profile-icon {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 25px;
 
-        .profile-icon i {
-            font-size: 42px;
-            color: #fff;
-        }
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-        /* Text */
+    border-radius: 50%;
 
-        h1 {
-            font-size: 35px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            margin-bottom: 12px;
-        }
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.17),
+            rgba(255, 255, 255, 0.035)
+        );
 
-        .subtitle {
-            color: rgba(255, 255, 255, 0.55);
-            font-size: 14px;
-            letter-spacing: 1px;
-            margin-bottom: 38px;
-        }
+    border: 1px solid rgba(255, 255, 255, 0.2);
 
-        /* Social Buttons */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
 
-        .social-links {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
 
-        .social-btn {
-            position: relative;
-            width: 100%;
-            min-height: 58px;
+.profile-icon i {
+    font-size: 42px;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
+}
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 13px;
+/* Text */
 
-            color: white;
-            text-decoration: none;
+h1 {
+    font-size: 35px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
 
-            font-size: 15px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
+.subtitle {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 38px;
+}
 
-            background: rgba(255, 255, 255, 0.055);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 17px;
+/* Social Buttons */
 
-            transition:
-                background 0.3s ease,
-                border-color 0.3s ease,
-                transform 0.3s ease,
-                box-shadow 0.3s ease;
-        }
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
 
-        .social-btn i {
-            font-size: 22px;
-        }
+.social-btn {
+    position: relative;
+    width: 100%;
+    min-height: 58px;
 
-        .social-btn:hover {
-            transform: translateY(-4px);
-            background: rgba(255, 255, 255, 0.11);
-            border-color: rgba(255, 255, 255, 0.3);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
 
-        .telegram:hover {
-            box-shadow: 0 10px 30px rgba(36, 161, 222, 0.13);
-            border-color: rgba(36, 161, 222, 0.5);
-        }
+    color: white;
+    text-decoration: none;
 
-        .instagram:hover {
-            box-shadow: 0 10px 30px rgba(225, 48, 108, 0.13);
-            border-color: rgba(225, 48, 108, 0.5);
-        }
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
 
-        /* Footer */
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.12),
+            rgba(255, 255, 255, 0.035)
+        );
 
-        .footer {
-            margin-top: 35px;
-            color: rgba(255, 255, 255, 0.3);
-            font-size: 11px;
-            letter-spacing: 1px;
-        }
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
 
-        /* Mobile */
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    border-radius: 17px;
 
-        @media (max-width: 480px) {
-            body {
-                padding: 20px;
-            }
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.12),
+        0 5px 18px rgba(0, 0, 0, 0.12);
 
-            .container {
-                padding: 45px 23px;
-                border-radius: 26px;
-            }
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
 
-            h1 {
-                font-size: 31px;
-            }
+.social-btn i {
+    font-size: 22px;
+}
 
-            .profile-icon {
-                width: 90px;
-                height: 90px;
-            }
+.social-btn:hover {
+    transform: translateY(-4px);
 
-            .profile-icon i {
-                font-size: 36px;
-            }
-        }
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.32);
 
-        /* Disable Image Dragging */
+    box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.2),
+        0 10px 30px rgba(0, 0, 0, 0.2);
+}
 
-        img {
-            -webkit-user-drag: none;
-            user-drag: none;
-        }
+.telegram:hover {
+    border-color: rgba(36, 161, 222, 0.55);
 
-        a,
-        button {
-            outline: none;
-            -webkit-tap-highlight-color: transparent;
-        }
+    box-shadow:
+        0 10px 30px rgba(36, 161, 222, 0.13),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
 
-        a:focus-visible {
-            outline: 2px solid rgba(255, 255, 255, 0.45);
-            outline-offset: 4px;
-        }
+.instagram:hover {
+    border-color: rgba(225, 48, 108, 0.55);
 
-        /* Reduced Motion */
+    box-shadow:
+        0 10px 30px rgba(225, 48, 108, 0.13),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
 
-        @media (prefers-reduced-motion: reduce) {
-            .container {
-                animation: none;
-            }
+/* Footer */
 
-            .social-btn {
-                transition: none;
-            }
-        }
+.footer {
+    margin-top: 35px;
+    color: rgba(255, 255, 255, 0.38);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 20px;
+    }
+
+    .container {
+        padding: 45px 23px;
+        border-radius: 26px;
+
+        backdrop-filter: blur(30px) saturate(175%);
+        -webkit-backdrop-filter: blur(30px) saturate(175%);
+    }
+
+    h1 {
+        font-size: 31px;
+    }
+
+    .profile-icon {
+        width: 90px;
+        height: 90px;
+    }
+
+    .profile-icon i {
+        font-size: 36px;
+    }
+}
+
+/* Disable Image Dragging */
+
+img {
+    -webkit-user-drag: none;
+}
+
+a,
+button {
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.45);
+    outline-offset: 4px;
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .container {
+        animation: none;
+    }
+
+    .social-btn {
+        transition: none;
+    }
+}
     </style>
 </head>
 
