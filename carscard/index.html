@@ -1,1 +1,1148 @@
-<h1>info</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+    
+    <title>Cars Card | Explore Car Brands and Logos</title>
+
+    <meta name="description" content="Discover Cars Card, an automotive gallery featuring popular car brands, logos, and car pictures from around the world. Explore BMW, Mercedes-Benz, Ferrari, Lamborghini, Volvo and more.">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Cars Card">
+    <meta property="og:title" content="Cars Card | Explore Car Brands">
+    <meta property="og:description" content="Explore famous car brands, logos, and automotive photos from around the world.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://milad1385-ops.github.io/carscard/">
+
+
+<meta name="keywords" content="
+CarsCard, Cars Card, Car Gallery, Cars Gallery, Car Collection, Cars Collection,
+Automotive Gallery, Car Pictures, Car Photos, Car Images, Luxury Cars,
+Sports Cars, Supercars, Hypercars, Exotic Cars, Classic Cars,
+Car Brands, Automobile Brands, Car Logos, Car Models,
+
+BMW, BMW Cars, BMW Models, BMW M Series, BMW Z Series,
+Mercedes-Benz, Mercedes Benz Cars, Mercedes Models, Mercedes AMG,
+Porsche, Porsche Cars, Porsche Models, Porsche 911, Porsche 718,
+Ferrari, Ferrari Cars, Lamborghini, Lamborghini Cars,
+Audi, Audi Cars, Volvo, Volvo Cars, McLaren, Bugatti,
+Rolls-Royce, Bentley, Aston Martin, Maserati, Lexus, Toyota,
+Nissan, Honda, Ford, Chevrolet, Dodge, Jaguar, Land Rover,
+
+گالری خودرو, گالری ماشین, عکس ماشین, تصاویر ماشین, تصاویر خودرو,
+عکس خودرو, ماشین های لوکس, خودروهای لوکس, ماشین اسپرت,
+خودروهای اسپرت, سوپر ماشین, سوپر اسپرت, ابرخودرو,
+ماشین های خارجی, خودروهای خارجی, برندهای خودرو, برندهای ماشین,
+لوگوی ماشین, لوگوی خودرو, مدل های ماشین, مدل های خودرو,
+عکس ماشین خارجی, تصاویر ماشین خارجی, کلکسیون ماشین,
+مجموعه خودرو, ماشین های خاص, خودروهای خاص,
+بی ام و, عکس بی ام و, مدل های بی ام و, ماشین بی ام و,
+پورشه, عکس پورشه, مدل های پورشه,
+مرسدس بنز, عکس مرسدس بنز, مدل های مرسدس بنز,
+فراری, لامبورگینی, بوگاتی, مک لارن, آئودی, ولوو,
+ماشین کلاسیک, خودرو کلاسیک, ماشین مسابقه ای,
+خودرو مسابقه ای, ماشین اسپرت خارجی">
+
+
+    <link rel="icon" type="image/png" href="/carscard/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100..900;1,100..900&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Material Symbols -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
+
+
+    <meta name="google-site-verification" content="7tTKXOEe8bDjEgckjhxCedJpJcXKEP9llV0sabslx0I" />
+    
+    <style>
+        
+/* =========================
+   CarsCard - Complete CSS
+   ========================= */
+
+/* Hide Scrollbar */
+::-webkit-scrollbar { display: none; }
+html { scrollbar-width: none; -ms-overflow-style: none; }
+
+/* Body */
+body {
+    background-color: #000;
+    color: #fff;
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Exo 2", sans-serif;
+    transition: background-color .4s ease, color .4s ease;
+}
+
+/* Navbar */
+.navbar {
+    width: calc(100% - 40px);
+    height: 80px;
+    margin: 20px auto;
+    position: sticky;
+    top: 20px;
+    z-index: 1000;
+    background: rgba(255,255,255,.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    box-sizing: border-box;
+    transition: background-color .4s ease, border .4s ease;
+}
+.navbar .bitcount-single {
+    font-family: "Syncopate", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    color: white;
+    margin: 0;
+    font-optical-sizing: auto;
+    transition: opacity .3s ease;
+}
+body.light-mode .navbar .bitcount-single { color: #111; }
+.navbar.menu-open .bitcount-single { opacity: 0; pointer-events: none; }
+
+/* Theme button */
+.my-btn {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 50%;
+    background: rgba(255,255,255,.06);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+.my-btn:hover { background: rgba(255,255,255,.15); transform: scale(1.08); }
+.my-btn:active { transform: scale(.95); }
+
+/* Material Icons */
+.material-symbols-rounded {
+    font-family: "Material Symbols Rounded";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 32px;
+    display: inline-block;
+    line-height: 1;
+    white-space: nowrap;
+    direction: ltr;
+    font-feature-settings: "liga";
+    -webkit-font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Light mode */
+body.light-mode { background-color: #f5f5f5; color: #111; }
+body.light-mode .navbar { background: rgba(0,0,0,.05); border-color: rgba(0,0,0,.1); }
+body.light-mode .my-btn { background: rgba(0,0,0,.06); color: #111; border-color: rgba(0,0,0,.1); }
+body.light-mode .my-btn:hover { background: rgba(0,0,0,.12); }
+
+/* Main */
+main {
+    padding: 0 30px;
+    padding-bottom: 110px;
+    box-sizing: border-box;
+}
+
+/* Search bar */
+@property --light-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+.search-bar {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(500px, calc(100% - 32px));
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px 0 22px;
+    box-sizing: border-box;
+    border-radius: 50px;
+    background: rgba(255,255,255,.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid transparent;
+    overflow: hidden;
+    isolation: isolate;
+    z-index: 2000;
+}
+.search-bar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(
+        from var(--light-angle),
+        transparent 0%, transparent 33%,
+        rgba(255,255,255,.2) 36%, white 40%,
+        rgba(255,255,255,.2) 44%, transparent 47%,
+        transparent 73%, rgba(255,255,255,.2) 76%,
+        white 80%, rgba(255,255,255,.2) 84%,
+        transparent 87%, transparent 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: border-spin 4s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+@keyframes border-spin { to { --light-angle: 360deg; } }
+
+.search-bar input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-family: "Exo 2", sans-serif;
+    font-size: 16px;
+    position: relative;
+    z-index: 2;
+}
+.search-bar input::placeholder { color: rgba(255,255,255,.5); }
+.search-bar button {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: .3s;
+    position: relative;
+    z-index: 2;
+}
+.search-bar button:hover { background: rgba(255,255,255,.2); transform: scale(1.05); }
+.search-bar button:active { transform: scale(.95); }
+body.light-mode .search-bar { background: rgba(255,255,255,.15); border-color: rgba(0,0,0,.1); }
+body.light-mode .search-bar input { color: #111; }
+body.light-mode .search-bar input::placeholder { color: rgba(0,0,0,.5); }
+body.light-mode .search-bar button { color: #111; background: rgba(0,0,0,.06); border-color: rgba(0,0,0,.1); }
+
+/* Gallery */
+.gallery { margin-top: 40px; }
+.gallery-title { font-size: 28px; margin-bottom: 25px; }
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+.album-item {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.08);
+    transition: transform .3s ease;
+}
+.album-item:hover { transform: translateY(-5px); }
+.album-item > img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+.album-item h3 { padding: 0 15px; margin-top: 10px; margin-bottom: 10px; }
+body.light-mode .album-item { background: rgba(0,0,0,.04); border-color: rgba(0,0,0,.1); }
+
+/* Country filters */
+.logo { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; }
+.country-bar {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 10px 0 20px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.country-bar::-webkit-scrollbar { display: none; }
+.country-btn {
+    flex-shrink: 0;
+    padding: 10px 22px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    color: white;
+    font-family: "Exo 2", sans-serif;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+.country-btn:hover { background: rgba(255,255,255,.15); }
+.country-btn.active { background: white; color: black; border-color: white; }
+body.light-mode .country-btn { background: rgba(0,0,0,.05); color: #111; border-color: rgba(0,0,0,.1); }
+body.light-mode .country-btn.active { background: #111; color: white; border-color: #111; }
+
+/* Car card title and brand logo
+   Name stays anchored on the left; logo stays anchored on the right,
+   regardless of whether the name is English or Persian. */
+.album-item .car-title {
+    display: block;
+    direction: ltr;
+    width: 100%;
+    height: 40px;
+    position: relative;
+    box-sizing: border-box;
+    overflow: visible;
+    transform: translateY(2px);
+}
+.album-item .car-title h3 {
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%) !important;
+    margin: 0;
+    padding: 0;
+    font-family: "Orbitron", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-align: left;
+    flex-shrink: 0;
+}
+.album-item .car-title img.car-logo {
+    all: unset;
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%) !important;
+    width: 35px !important;
+    height: 35px !important;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    margin: 0 !important;
+}
+
+/* Brand logo expanding menu */
+.brand-menu-wrap { display: flex; align-items: center; position: relative; flex-shrink: 0; }
+.brand-logo-btn {
+    position: relative;
+    z-index: 2;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.brand-logo-btn .logo { width: 50px; height: 50px; object-fit: cover; border-radius: 50%; }
+.brand-menu {
+    position: absolute;
+    top: 0;
+    left: 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 0;
+    height: 50px;
+    padding: 0;
+    box-sizing: border-box;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    border-radius: 50px;
+    background: rgba(255,255,255,.08);
+    z-index: 1;
+    transition: width .4s ease, opacity .3s ease, padding .4s ease;
+}
+.navbar.menu-open .brand-menu { width: 135px; padding: 5px 5px 5px 45px; opacity: 1; }
+.menu-icon-btn {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,.06);
+    color: white;
+    cursor: pointer;
+}
+body.light-mode .brand-menu { background: rgba(0,0,0,.06); }
+body.light-mode .menu-icon-btn { color: #111; background: rgba(0,0,0,.05); }
+
+/* Mobile */
+@media (max-width: 600px) {
+    .navbar {
+        width: calc(100% - 24px);
+        height: 65px;
+        margin: 12px auto;
+        padding: 0 15px;
+        border-radius: 20px;
+    }
+    .navbar .bitcount-single { font-size: 24px; }
+    .my-btn { width: 44px; height: 44px; }
+    .material-symbols-rounded { font-size: 28px; }
+    main { padding: 0 16px; padding-bottom: 100px; }
+    .search-bar { bottom: 18px; height: 55px; padding-left: 18px; }
+    .search-bar button { width: 40px; height: 40px; }
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .album-item > img { height: 160px; }
+    .brand-logo-btn, .brand-logo-btn .logo { width: 44px; height: 44px; }
+    .navbar.menu-open .brand-menu { height: 40px; width: 125px; left: 10px; }
+    .brand-menu { top: 50%; transform: translateY(-50%); }
+    .menu-icon-btn { width: 36px; height: 36px; }
+}
+
+.menu-icon-btn {
+    text-decoration: none !important;
+}
+
+.album-item .car-title img.volvo-logo {
+    width: 130px !important;
+    height: 130px !important;
+    transform: translateY(-67px) translateX(0px) !important;
+}
+
+.album-item .car-title img.bugatti-logo {
+    width: 60px !important;
+    height: 60px !important;
+    transform: translateY(-30px) translateX(0px) !important;
+}
+
+.album-item .car-title img.aston-martin-logo {
+    width: 60px !important;
+    height: 60px !important;
+    transform: translateY(-30px) translateX(0px) !important;
+}
+
+.album-item .car-title img.toyota-logo {
+    width: 50px !important;
+    height: 50px !important;
+    transform: translateY(-25px) translateX(0px) !important;
+}
+
+.album-item .car-title img.subaru-logo {
+    width: 80px !important;
+    height: 80px !important;
+    transform: translateY(-33px) translateX(10px) !important;
+}
+
+.album-item .car-title img.volkswagen-logo {
+    width: 75px !important;
+    height: 75px !important;
+    transform: translateY(-40px) translateX(18px) !important;
+}
+
+.album-item .car-title img.dodge-logo {
+    width: 100px !important;
+    height: 100px !important;
+    transform: translateY(-50px) translateX(5px) !important;
+}
+
+.album-item .car-title img.chevrolet-logo {
+    width: 75px !important;
+    height: 75px !important;
+    transform: translateY(-38px) translateX(0px) !important;
+}
+
+.album-item .car-title img.hyundai-logo {
+    width: 65px !important;
+    height: 65px !important;
+    transform: translateY(-32px) translateX(0px) !important;
+}
+
+.album-item .car-title img.byd-logo {
+    width: 70px !important;
+    height: 70px !important;
+    transform: translateY(-35px) translateX(0px) !important;
+}
+
+.album-item .car-title img.kia-logo {
+    width: 80px !important;
+    height: 80px !important;
+    transform: translateY(-40px) translateX(6px) !important;
+}
+
+.album-item .car-title img.audi-logo {
+    width: 90px !important;
+    height: 90px !important;
+    transform: translateY(-45px) translateX(10px) !important;
+}
+
+.album-item .car-title img.lexus-logo {
+    width: 50px !important;
+    height: 50px !important;
+    transform: translateY(-25px) translateX(2px) !important;
+}
+
+.album-item .car-title img.nissan-logo {
+    width: 42px !important;
+    height: 42px !important;
+    transform: translateY(-22px) translateX(2px) !important;
+}
+
+.album-item .car-title img.land-rover-logo {
+    width: 60px !important;
+    height: 60px !important;
+    transform: translateY(-32px) translateX(0px) !important;
+}
+
+.album-item .car-title img.pagani-logo {
+    width: 120px !important;
+    height: 120px !important;
+    transform: translateY(-61px) translateX(30px) !important;
+}
+
+.album-item .car-title img.honda-logo {
+    width: 45px !important;
+    height: 45px !important;
+    transform: translateY(-23px) translateX(0px) !important;
+}
+
+.album-item .car-title img.jeep-logo {
+    width: 60px !important;
+    height: 60px !important;
+    transform: translateY(-30px) translateX(0px) !important;
+}
+
+.album-item .car-title img.mazda-logo {
+    width: 70px !important;
+    height: 70px !important;
+    transform: translateY(-36px) translateX(13px) !important;
+}
+
+.album-item .car-title img.bentley-logo {
+    width: 75px !important;
+    height: 75px !important;
+    transform: translateY(-38px) translateX(2px) !important;
+}
+
+.album-item .car-title img.cadillac-logo {
+    width: 75px !important;
+    height: 75px !important;
+    transform: translateY(-38px) translateX(2px) !important;
+}
+
+.album-item .car-title img.jaguar-logo {
+    width: 75px !important;
+    height: 75px !important;
+    transform: translateY(-38px) translateX(2px) !important;
+}
+
+.album-item .car-title img.ford-logo {
+    width: 78px !important;
+    height: 78px !important;
+    transform: translateY(-40px) translateX(1px) !important;
+}
+
+.album-item .car-title img.lotus-logo {
+    width: 65px !important;
+    height: 65px !important;
+    transform: translateY(-34px) translateX(16px) !important;
+}
+
+.album-item .car-title img.mini-logo {
+    width: 70px !important;
+    height: 70px !important;
+    transform: translateY(-36px) translateX(3px) !important;
+}
+
+.album-item .car-title img.renault-logo {
+    width: 60px !important;
+    height: 60px !important;
+    transform: translateY(-32px) translateX(15px) !important;
+}
+
+.country-bar {
+    margin-top: -30px;
+    transform: none;
+}
+
+a.album-item,
+a.album-item:visited,
+a.album-item:hover,
+a.album-item:active {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Disable text selection */
+* {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Remove blue tap and focus highlight */
+button,
+a,
+input,
+select,
+textarea,
+[role="button"] {
+    -webkit-tap-highlight-color: transparent !important;
+    outline: none;
+}
+
+/* Custom keyboard focus instead of blue outline */
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.35);
+    outline-offset: 3px;
+}
+
+/* Prevent image dragging */
+img {
+    -webkit-user-drag: none !important;
+    pointer-events: auto;
+}
+
+/* Keep form fields usable */
+input,
+textarea,
+[contenteditable="true"] {
+    -webkit-user-select: text !important;
+    user-select: text !important;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+<header class="navbar">
+
+    <div class="brand-menu-wrap">
+
+        <!-- Logo Button -->
+        <button class="brand-logo-btn" id="brand-menu-toggle">
+            <img class="logo"
+                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTd2TWUQSEb5NaDUXVXU86nr2pL7y9w4oXXIpfSX1P0wYUxHLqQhmdidVmn&s=10"
+                 alt="Logo">
+        </button>
+
+        <!-- Animated Menu -->
+        <div class="brand-menu" id="brand-menu">
+
+            <button class="menu-icon-btn" title="Language">
+                <span class="material-symbols-rounded">language</span>
+            </button>
+
+            <a href="tg://resolve?domain=GT1rs"
+   class="menu-icon-btn"
+   title="About Us">
+    <span class="material-symbols-rounded">info</span>
+</a>
+
+        </div>
+
+    </div>
+
+    <!-- Website Title -->
+    <h1 class="bitcount-single">CARS CARD</h1>
+
+    <!-- Theme Button -->
+    <button class="my-btn" id="theme-toggle" aria-label="Toggle theme">
+        <span class="material-symbols-rounded">clear_day</span>
+    </button>
+
+</header>
+
+    <!-- Theme Script -->
+    <script>
+        const themeBtn = document.getElementById("theme-toggle");
+        const themeIcon = themeBtn.querySelector(".material-symbols-rounded");
+
+        themeBtn.addEventListener("click", () => {
+            document.body.classList.toggle("light-mode");
+
+            if (document.body.classList.contains("light-mode")) {
+                themeIcon.textContent = "dark_mode";
+            } else {
+                themeIcon.textContent = "clear_day";
+            }
+        });
+
+        const navbar = document.querySelector(".navbar");
+    const logoToggle = document.getElementById("brand-menu-toggle");
+
+    logoToggle.addEventListener("click", () => {
+        navbar.classList.toggle("menu-open");
+    });
+
+    </script>
+
+    <!-- Main Content -->
+    <main>
+
+        <section class="gallery">
+
+            <div class="country-bar">
+    <button class="country-btn active" data-country="all">All</button>
+    <button class="country-btn" data-country="Germany">Germany</button>
+    <button class="country-btn" data-country="France">France</button>
+    <button class="country-btn" data-country="Italy">Italy</button>
+    <button class="country-btn" data-country="Japan">Japan</button>
+    <button class="country-btn" data-country="USA">USA</button>
+    <button class="country-btn" data-country="UK">UK</button>
+    <button class="country-btn" data-country="South Korea">South Korea</button>
+    <button class="country-btn" data-country="Sweden">Sweden</button>
+    <button class="country-btn" data-country="China">China</button>
+</div>
+
+    <div class="gallery-grid">
+
+        <a href="/carscard/BMW/" class="album-item" data-country="Germany">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuuKECzX97-7qofdpEqi7DWsMgxHlc7CkclDBU0u4hcjOzb6XGkrKZP34&s=10" alt="BMW">
+
+            <div class="car-title">
+                <h3 data-fa="بی ام وه" data-en="BMW">BMW</h3>
+
+                <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/3840px-BMW.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="BMW Logo">
+            </div>
+        </a>
+
+        <a href="/carscard/Porsche/" class="album-item" data-country="Germany">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWKm6sAEuQ0qPM9Z0U0C9kSHhIizww-nav_wTmoa5uHyVxDM5Q8YwMv_pz&s=10" alt="Porsche">
+            <div class="car-title">
+            <h3 data-fa="پورشه" data-en="Porsche">Porsche</h3>
+            <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/de/thumb/2/2d/Porsche_Wappen.svg/500px-Porsche_Wappen.svg.png?utm_source=de.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Porsche Logo">
+        </div>
+        </a>
+
+        <a href="/carscard/Mercedes-Benz/" class="album-item" data-country="Germany">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAT2n2OAOGXZgG-WvZlVC33kMNg58snBxoA86efOsUCSrYtKG9Uivb2_1d&s=10" alt="Mercedes Benz">
+            <div class="car-title">
+                <h3 data-fa="مرسدس بنز" data-en="Mercedes Benz" style="transform: translateX(-10px);">Mercedes Benz</h3>
+                <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/960px-Mercedes-Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230111203159" alt="Mercedes Benz Logo">
+            </div>
+        </a>
+
+        <a href="/carscard/McLaren/" class="album-item" data-country="UK">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4gz65cz_N9Cz-oB0MGE8N8AtjNx3-4zG9TDwlYdF6tlJCrsVLBl5Yk9I&s=10" alt="McLaren">
+            <div class="car-title">
+            <h3 data-fa="مکلارن" data-en="McLaren">McLaren</h3>
+        <img class="car-logo" src="https://logo-teka.com/wp-content/uploads/2025/08/mclaren-sign-logo.png" alt="McLaren Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Bugatti/" class="album-item" data-country="France">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqw3IO2_Rv1Z4jHdvKOtDKZYghLlakISDHRlpjXu0-gQ-Xi-0I7FaFbHM1&s=10" alt="Bugatti">
+            <div class="car-title">
+            <h3 data-fa="بوگاتی" data-en="Bugatti">Bugatti</h3>
+        <img class="car-logo bugatti-logo" src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Bugatti_Logo.png?utm_source=fa.wikipedia.org&utm_campaign=index&utm_content=original" alt="Bugatti Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Lamborgini/" class="album-item" data-country="Italy">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQg3qL2XyQc_0vUHw4xkxyc6b4LMk_thhl41zarGAIb9V6wCmMoYSfedZz5&s=10" alt="Lamborgini">
+            <div class="car-title">
+            <h3 data-fa="لامبورگینی" data-en="Lamborgini">Lamborgini</h3>
+        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/ro/thumb/d/df/Lamborghini_Logo.svg/1280px-Lamborghini_Logo.svg.png?utm_source=ro.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Lamborgini Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Ferrari/" class="album-item" data-country="Italy">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQex1xwJBcvqaiiklLr_ZeGkxdFI40nLITwG11azoij6qdywq5lcDTershD&s=10" alt="Ferrari">
+            <div class="car-title">
+            <h3 data-fa="فراری" data-en="Ferrari">Ferrari</h3>
+        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/sco/thumb/d/d1/Ferrari-Logo.svg/500px-Ferrari-Logo.svg.png?utm_source=sco.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Ferrari Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Aston-Martin/" class="album-item" data-country="UK">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXTPD0oM3VBa4pRQ0huUH3kao6X57oLhaxJL83-y9TtQ&s=10" alt="Aston Martin">
+            <div class="car-title">
+            <h3 data-fa="استون مارتین" data-en="Aston Martin" style="transform: translateX(-10px);">Aston Martin</h3>
+        <img class="car-logo aston-martin-logo" src="https://logos-world.net/wp-content/uploads/2021/03/Aston-Martin-Logo-2021-present.png" alt="Aston Martin Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Toyota/" class="album-item" data-country="Japan">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeM0Q0ovWyJrvvgmDvFJuYUlwHsWwqc44T0jkoPyXzzxrunkzOZ0qcpNg&s=10" alt="Toyota">
+            <div class="car-title">
+            <h3 data-fa="تویوتا" data-en="Toyota">Toyota</h3>
+        <img class="car-logo toyota-logo" src="https://pluspng.com/img-png/toyota-logo-png-400.png" alt="Toyota Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Mitsubishi/" class="album-item" data-country="Japan">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDI4BS36mjG0igPUHIuNsGLBFYCD0fcYq7n5xt-ldJemBxUZoJaOLpdEAB&s=10" alt="Mitsubishi">
+            <div class="car-title">
+            <h3 data-fa="میتسوبیشی" data-en="Mitsubishi">Mitsubishi</h3>
+        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Mitsubishi_logo.svg/3840px-Mitsubishi_logo.svg.png?utm_source=fa.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Mitsubishi Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Subaru/" class="album-item" data-country="Japan">
+            <img src="https://strapi.aimlogic.com/media/2024/Subaru/Impreza/2024SubaruImpreza-exterior-01.jpg" alt="Subaru">
+            <div class="car-title">
+            <h3 data-fa="سوبارو" data-en="Subaru">Subaru</h3>
+        <img class="car-logo subaru-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Subaru_logo_%28transparent%29.svg/1280px-Subaru_logo_%28transparent%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Subaru Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Volvo/" class="album-item" data-country="Sweden">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYdhwT654FB8_yvI21MJICL8N5Oifje5No4h5amXIY_lZbPnFzSg_j9HBt&s=10" alt="Volvo">
+            <div class="car-title">
+            <h3 data-fa="ولوو" data-en="Volvo">Volvo</h3>
+        <img class="car-logo volvo-logo" src="https://raw.githubusercontent.com/milad1385-ops/Photos_me/9d78cfbd8db4bba13cfff9cfdc3e0a8832d48708/InShot_20261204_151210802.png" alt="Volvo Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Tesla/" class="album-item" data-country="USA">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEW0Q5ka-8zXJtBXJZk7sayND3D6PzNTqb8PrbWUB17r0EpjJM4z5IThpY&s=10" alt="Tesla">
+            <div class="car-title">
+            <h3 data-fa="تسلا" data-en="Tesla">Tesla</h3>
+        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Tesla_T_symbol.svg/960px-Tesla_T_symbol.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Tesla Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Volkswagen/" class="album-item" data-country="Germany">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIt86YHpgCarZpSrmiYO3uTR_rugzi0H7vR-qK9bkifJxnmogGDdUT1qs8&s=10" alt="Volkswagen">
+            <div class="car-title">
+            <h3 data-fa="فولکس واگن" data-en="Volkswagen">Volkswagen</h3>
+        <img class="car-logo volkswagen-logo" src="https://listcarbrands.com/wp-content/uploads/2015/10/Volkswagen-Logo-1995.png" alt="Volkswagen Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Dodge/" class="album-item" data-country="USA">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfumO8dBgSKENGBa9UWu55qVS-Q2Qoa6_y32vTrqVDmzBAl2Z18eQUHxUS&s=10" alt="Dodge">
+            <div class="car-title">
+            <h3 data-fa="داج" data-en="Dodge">Dodge</h3>
+        <img class="car-logo dodge-logo" src="https://1000logos.net/wp-content/uploads/2018/04/Dodge-Logo-2010.png" alt="Dodge Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Chevrolet/" class="album-item" data-country="USA">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQIciQkdcOQRskJBf94-fQ_TfWOm965j0hGb7au5mx9eA&s=10" alt="Chevrolet">
+            <div class="car-title">
+            <h3 data-fa="شورولت" data-en="Chevrolet">Chevrolet</h3>
+        <img class="car-logo chevrolet-logo" src="https://freepngimg.com/thumb/chevrolet/23972-9-chevrolet-logo-file.png" alt="Chevrolet Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Peugeot/" class="album-item" data-country="France">
+            <img src="https://imgcdn.zigwheels.my/large/gallery/exterior/35/2089/peugeot-408-2024-42443.jpg" alt="Peugeot">
+            <div class="car-title">
+            <h3 data-fa="پژو" data-en="Peugeot">Peugeot</h3>
+        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/en/thumb/9/9d/Peugeot_2021_Logo.svg/1280px-Peugeot_2021_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Peugeot Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Hyundai/" class="album-item" data-country="South Korea">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3Vu0NBDfwwrRYwC0eCgGx5yBPE3DCBRqNh1VZWD_QuQ&s=10" alt="Hyundai">
+            <div class="car-title">
+            <h3 data-fa="هیوندای" data-en="Hyundai">Hyundai</h3>
+        <img class="car-logo hyundai-logo" src="https://logos-world.net/wp-content/uploads/2021/03/Hyundai-Logo.png" alt="Hyundai Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/BYD/" class="album-item" data-country="China">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTlpegn3xiKIv-ztdWbybuX5VcukRuQKN14jkBlSu1B95JjWk0iNDSX6q7&s=10" alt="BYD">
+            <div class="car-title">
+            <h3 data-fa="بی وای دی" data-en="BYD">BYD</h3>
+        <img class="car-logo byd-logo" src="https://upload.wikimedia.org/wikipedia/commons/e/e2/BYD_Auto_2022_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="BYD Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/KIA/" class="album-item" data-country="South Korea">
+            <img src="https://autopapa.ge/system/car/photos/009/245/187/medium.jpg?1779132491" alt="KIA">
+            <div class="car-title">
+            <h3 data-fa="کیا" data-en="KIA">KIA</h3>
+        <img class="car-logo kia-logo" src="https://cdn.shopify.com/s/files/1/0654/5283/4889/files/2_e2db6726-3333-4931-ac93-6cc71c593169.png?v=1769664760" alt="KIA Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Audi/" class="album-item" data-country="Germany">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7rRgSlC6aOBAxAvPdm13Ti0cotAFwHyr2CnqMN0CTBcUj-jtUjscTN6e3&s=10" alt="Audi">
+            <div class="car-title">
+            <h3 data-fa="آئودی" data-en="Audi">Audi</h3>
+        <img class="car-logo audi-logo" src="https://makerworld.bblmw.com/makerworld/model/US8ec7b571d2726d/design/2025-03-23_23aae48e33ffe.png?x-oss-process=image/resize,w_1000/format,webp" alt="Audi Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Lexus/" class="album-item" data-country="Japan">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR0dtlslRh1nbFug8-EvIYNNh6T24WbLSCMat3KrqesB_8AatN-jvNbWfzo&s=10" alt="Lexus">
+            <div class="car-title">
+            <h3 data-fa="لکسوز" data-en="Lexus">Lexus</h3>
+        <img class="car-logo lexus-logo" src="https://upload.wikimedia.org/wikipedia/commons/b/b4/LexusLogoDileo.png?utm_source=fa.wikipedia.org&utm_campaign=index&utm_content=original" alt="Lexus Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Nissan/" class="album-item" data-country="Japan">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlxuHp9H6h6yDGy9P_eMYuqyYwnr1-r_dZJxlp8X_mA41ayuR-oUDpglY&s=10" alt="Nissan">
+            <div class="car-title">
+            <h3 data-fa="نیسان" data-en="Nissan">Nissan</h3>
+        <img class="car-logo nissan-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Nissan_logo_2001.svg/960px-Nissan_logo_2001.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20260211152318" alt="Nissan Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Land-Rover/" class="album-item" data-country="UK">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFfPyoWtFuSXNdCrpXWHksTx1EuUL94HHYVDO5563T5acWpz1eupcTqMl6&s=10" alt="Land Rover">
+            <div class="car-title">
+            <h3 data-fa="لندروور" data-en="Land Rover">Land Rover</h3>
+        <img class="car-logo land-rover-logo" src="https://thumb.wikimedia.org/wikipedia/en/thumb/4/4a/LandRover.svg/3840px-LandRover.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Land Rover Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Koenigsegg/" class="album-item" data-country="Sweden">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQskUgHXDFb68D5Jpmi4piAlirl-72F1A3EDIaVPMAWlW3_CcC6-gXsHoE&s=10" alt="Koenigsegg">
+            <div class="car-title">
+            <h3 data-fa="کونینگ زگ" data-en="Koenigsegg">Koenigsegg</h3>
+        <img class="car-logo" src="https://lh5.googleusercontent.com/proxy/Y1t9OO3_-Q3DSkzQwE-zs3ZykcuazNU7BdJ4PHij_UDnchkM0ccsVd1elRhQZmpDe44Uz3ao_6dFnIQTLX9tBB5RHZg" alt="Koenigsegg Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Pagani/" class="album-item" data-country="Italy">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlocTIFcjhSpXA2Z2qccxlYlkQ5nOHovLpevkh3LbRiJ0ZzgV37em4aWA&s=10" alt="Pagani">
+            <div class="car-title">
+            <h3 data-fa="پاگانی" data-en="Pagani">Pagani</h3>
+        <img class="car-logo pagani-logo" src="https://inspirauto.fr/Logo/logo-Pagani.png" alt="Pagani Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Honda/" class="album-item" data-country="Japan">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQLw33Gzl6QN0F-7-EVeMmHwfUKpbcPKYNGNDfGUjXuqLHh6cXGxMFsJY&s=10" alt="Honda">
+            <div class="car-title">
+            <h3 data-fa="هندا" data-en="Honda">Honda</h3>
+        <img class="car-logo honda-logo" src="https://freepngimg.com/thumb/car_logo/10-honda-car-logo-png-brand-image.png" alt="Honda Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Jeep/" class="album-item" data-country="USA">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhpnGqtkrINonxKrKniTndpQcWoGEG4ZWl7brQ2ozqjhLV--QHodtaoLE&s=10" alt="Jeep">
+            <div class="car-title">
+            <h3 data-fa="جیپ" data-en="Jeep">Jeep</h3>
+        <img class="car-logo jeep-logo" src="https://fcabrandprotection.com/assets/images/trademarks/Jeep.png" alt="Jeep Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Mazda/" class="album-item" data-country="Japan">
+            <img src="https://www.mazdausa.com/adobe/dynamicmedia/deliver/dm-aid--544557f0-f4a7-48ff-9464-351b50e13b8e/hero.jpg?preferwebp=true&quality=82" alt="Mazda">
+            <div class="car-title">
+            <h3 data-fa="مزدا" data-en="Mazda">Mazda</h3>
+        <img class="car-logo mazda-logo" src="https://logos-world.net/wp-content/uploads/2020/05/Mazda-Logo.png" alt="Mazda Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Alfa-Romeo/" class="album-item" data-country="Italy">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ74I70dR3DlUG3DicOS65jupiSc5gWoLbEoEjSNJTV-wKKWDF2qqrFEfU&s=10" alt="Alfa Romeo">
+            <div class="car-title">
+            <h3 data-fa="آلفارومئو" data-en="Alfa Romeo">Alfa Romeo</h3>
+        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/de/thumb/c/c7/Alfa_Romeo_2015.svg/3840px-Alfa_Romeo_2015.svg.png?utm_source=de.wikipedia.org&utm_campaign=index&utm_content=thumbnail" alt="Alfa Romeo Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Bentley/" class="album-item" data-country="UK">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR26qOBJQ1vB7sdTasiAGMc53ajwuBEJOXWtI9LShaaByZjBs90Axoy2JI&s=10" alt="Bentley">
+            <div class="car-title">
+            <h3 data-fa="بنتلی" data-en="Bentley">Bentley</h3>
+        <img class="car-logo bentley-logo" src="https://upload.wikimedia.org/wikipedia/commons/6/69/Bentley.svg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="Bentley Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Rolls-Royce/" class="album-item" data-country="UK">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2JZj_lyD1QS4a5TFPFbz9zL6pmozXzrpoVZ3BmRYQMw&s=10" alt="Rolls Royce">
+            <div class="car-title">
+            <h3 data-fa="رولزرویس" data-en="Rolls Royce">Rolls Royce</h3>
+        <img class="car-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Rolls-Royce_Motors_emblem.svg/330px-Rolls-Royce_Motors_emblem.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Rolls Royce Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Cadillac/" class="album-item" data-country="USA">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU8y5qPSvK0HZznh9krvoal4O4hdnU-LeMK_j7KxJAVLQZYVc-M5UHJwZP&s=10" alt="Cadillac">
+            <div class="car-title">
+            <h3 data-fa="کادیلاک" data-en="Cadillac">Cadillac</h3>
+        <img class="car-logo cadillac-logo" src="https://logos-world.net/wp-content/uploads/2021/03/Cadillac-Logo.png" alt="Cadillac Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Fiat/" class="album-item" data-country="Italy">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLOTvFA1gfUMz8eUJlXG5GW4ocmeFMRQ--wHcjOKXZSDuAISZHtpuvrbvK&s=10" alt="Fiat">
+            <div class="car-title">
+            <h3 data-fa="فیات" data-en="Fiat">Fiat</h3>
+        <img class="car-logo" src="https://static.wikia.nocookie.net/worldofcarsdrivein/images/3/30/Logo_fiat.gif/revision/latest?cb=20140412214458" alt="Fiat Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Jaguar/" class="album-item" data-country="Italy">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmHwKowX6WQLpjHw2K8FaeqdqDaERRVxYntUxfeJcGQA&s=10" alt="Jaguar">
+            <div class="car-title">
+            <h3 data-fa="جگوار" data-en="Jaguar">Jaguar</h3>
+        <img class="car-logo jaguar-logo" src="https://dl.becharkh.com/user_files/itemImg/images/car/1691985080.jaguar.webp" alt="Jaguar Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Ford/" class="album-item" data-country="USA">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReNz8ogNwM_FdlLrr-wWS4XjG-SDUwaNrtQur3PJR1MR8e4kP3hbec5Ko&s=10" alt="Ford">
+            <div class="car-title">
+            <h3 data-fa="فورد" data-en="Ford">Ford</h3>
+        <img class="car-logo ford-logo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Ford_Motor_Company_Logo.svg/3840px-Ford_Motor_Company_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" alt="Ford Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Maserati/" class="album-item" data-country="Italy">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSw3MPeZXiDaq2Dtdg1dsNrtk3Qj57846wz5sIxg5RKXQ&s=10" alt="Maserati">
+            <div class="car-title">
+            <h3 data-fa="مازراتی" data-en="Maserati">Maserati</h3>
+        <img class="car-logo" src="https://pngimg.com/uploads/maserati/maserati_PNG2.png" alt="Maserati Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Lotus/" class="album-item" data-country="UK">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdjk1vRQK_xPR55O_W1hnWRZ0z3bcVqRGoM9J9ZBhSWAd6VEllvVLpezi9&s=10" alt="Lotus">
+            <div class="car-title">
+            <h3 data-fa="لوتوس" data-en="Lotus">Lotus</h3>
+        <img class="car-logo lotus-logo" src="https://logos-world.net/wp-content/uploads/2021/09/Lotus-Logo-2010-2019.png" alt="Lotus Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Mini/" class="album-item" data-country="UK">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvnV19se_YzPx1CwBCsujMQ5Ns28V9Z4gt9uJvXzGpTYfeDI_MrJ1RdC61&s=10" alt="Mini">
+            <div class="car-title">
+            <h3 data-fa="مینی" data-en="Mini">Mini</h3>
+        <img class="car-logo mini-logo" src="https://logos-world.net/wp-content/uploads/2021/04/Mini-Logo-2001-2018.png" alt="Mini Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Renault/" class="album-item" data-country="France">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRffH6LXVG7Sozk-ATkck-pPDtriGFj1dcYXH5vZGF0SxpSaXSBKt8VmZX_&s=10" alt="Renault">
+            <div class="car-title">
+            <h3 data-fa="رنو" data-en="Renault">Renault</h3>
+        <img class="car-logo renault-logo" src="https://freepngimg.com/thumb/renault/125959-renault-logo.png" alt="Renault Logo">
+        </div>
+    </a>
+
+        <a href="/carscard/Citroen/" class="album-item" data-country="France">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQP0crWXMd0-r6djAfw16sv_nj8gJenbTsqW9IJiBRWNukxMIsWovL8HmTm&s=10" alt="Citroen">
+            <div class="car-title">
+            <h3 data-fa="سیتروئن" data-en="Citroen">Citroen</h3>
+        <img class="car-logo" src="https://pngimg.com/uploads/car_logo/car_logo_PNG1636.png" alt="Citroen Logo">
+        </div>
+    </a>
+
+    </div>
+</section>
+    </main>
+
+    <form class="search-bar" id="site-search">
+
+    <input type="text" id="search-input" placeholder="Search anything..." autocomplete="off">
+
+    <button type="submit" aria-label="Search">
+        <span class="material-symbols-rounded">search</span>
+    </button>
+
+</form>
+
+<script>
+    const searchForm = document.getElementById("site-search");
+    const searchInput = document.getElementById("search-input");
+
+    const content = document.querySelectorAll(
+        "main > h1, main > h2, main > h3, main > p, .album-item"
+    );
+
+    searchForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        filterContent();
+    });
+
+    searchInput.addEventListener("input", filterContent);
+
+    function filterContent() {
+        const query = searchInput.value.trim().toLowerCase();
+
+        content.forEach(element => {
+            const text = element.textContent.toLowerCase();
+
+            element.style.display = text.includes(query) ? "" : "none";
+        });
+    }
+
+    const countryButtons = document.querySelectorAll(".country-btn");
+const albumItems = document.querySelectorAll(".album-item");
+
+countryButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        const selectedCountry = button.dataset.country;
+
+        // تغییر رنگ کشور انتخاب شده
+        countryButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        // فیلتر کردن ماشین ها
+        albumItems.forEach(item => {
+            const carCountry = item.dataset.country;
+
+            if (
+                selectedCountry === "all" ||
+                carCountry === selectedCountry
+            ) {
+                item.style.display = "";
+            } else {
+                item.style.display = "none";
+            }
+        });
+
+    });
+});
+
+
+const languageBtn = document.querySelector(".menu-icon-btn[title='Language']");
+
+let currentLanguage = "en";
+
+languageBtn.addEventListener("click", () => {
+
+    currentLanguage = currentLanguage === "en" ? "fa" : "en";
+
+    document.querySelectorAll(".car-title h3").forEach(title => {
+        title.textContent = title.dataset[currentLanguage];
+    });
+
+});
+
+// Disable dragging for all images
+document.querySelectorAll("img").forEach(img => {
+    img.draggable = false;
+});
+
+// Prevent dragging of dynamically added images too
+document.addEventListener("dragstart", function(e) {
+    if (e.target.closest("img")) {
+        e.preventDefault();
+    }
+}, true);
+
+</script>
+
+</body>
+</html>
