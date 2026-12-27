@@ -457,6 +457,87 @@ body {
         opacity: 1;
     }
 }
+
+
+
+
+body {
+    perspective: 1200px;
+}
+
+.container {
+    position: relative;
+    transform-style: preserve-3d;
+    overflow: visible !important;
+
+    transition: transform 5s cubic-bezier(0.65, 0, 0.35, 1);
+    will-change: transform;
+}
+
+.container.flipped {
+    transform: rotateY(180deg);
+}
+
+/* پشت کادر */
+.container .card-back {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: transparent;
+    transform: translateZ(-20px);
+    backface-visibility: visible;
+    pointer-events: none;
+}
+
+/* لبه‌های چپ و راست */
+.container .card-edge {
+    position: absolute;
+    display: block;
+    pointer-events: none;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+}
+
+.container .edge-right,
+.container .edge-left {
+    top: 0;
+    width: 20px;
+    height: 100%;
+}
+
+.container .edge-right {
+    left: 100%;
+    transform-origin: left center;
+    transform: rotateY(90deg);
+}
+
+.container .edge-left {
+    right: 100%;
+    transform-origin: right center;
+    transform: rotateY(-90deg);
+}
+
+/* لبه‌های بالا و پایین */
+.container .edge-top,
+.container .edge-bottom {
+    left: 0;
+    width: 100%;
+    height: 50px;
+}
+
+.container .edge-top {
+    top: 0;
+    transform-origin: center top;
+    transform: rotateX(-90deg);
+}
+
+.container .edge-bottom {
+    bottom: 0;
+    transform-origin: center bottom;
+    transform: rotateX(90deg);
+}
     </style>
 </head>
 
@@ -470,6 +551,13 @@ body {
     <!-- Main Content -->
 
     <main class="container">
+
+       <div class="card-back"></div>
+
+<span class="card-edge edge-right"></span>
+<span class="card-edge edge-left"></span>
+<span class="card-edge edge-top"></span>
+<span class="card-edge edge-bottom"></span>
 
         <div class="profile-icon">
             <i class="fa-solid fa-user"></i>
@@ -620,6 +708,19 @@ body {
         ) {
             e.preventDefault();
         }
+    });
+</script>
+
+
+
+<script>
+    const mainCard = document.querySelector(".container");
+
+    mainCard.addEventListener("dblclick", function (event) {
+        // کلیک روی لینک‌ها باعث چرخش کادر نشود
+        if (event.target.closest("a, button")) return;
+
+        mainCard.classList.toggle("flipped");
     });
 </script>
 
