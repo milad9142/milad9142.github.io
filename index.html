@@ -10,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&family=Monoton&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
 <script type="importmap">
 {
   "imports": {
@@ -19,7 +18,6 @@
   }
 }
 </script>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
@@ -34,30 +32,23 @@ body{
 @keyframes pageReveal{0%{opacity:0}40%{opacity:.2}100%{opacity:1}}
 .background-glow{position:fixed;width:350px;height:350px;border-radius:50%;filter:blur(130px);opacity:.17;pointer-events:none;z-index:0}
 .glow-one{background:#6546a5;top:-150px;left:-100px}.glow-two{background:#315d8c;bottom:-170px;right:-100px}
-
 /* The WebGL canvas draws the actual thick glass body. */
 #three-stage{position:fixed;inset:0;z-index:1;pointer-events:none}
 #three-stage canvas{display:block;width:100%;height:100%}
-
-/* HTML content is placed over the 3D glass so every link remains clickable. */
+/* Content is transparent and sits directly on the 3D glass body. */
 .container{
   position:relative;z-index:2;text-align:center;width:min(420px,calc(100vw - 48px));
   min-height:320px;padding:40px 30px;border-radius:30px;overflow:visible;
   transform-style:preserve-3d;transform-origin:center center;will-change:transform;
-  background:rgba(255,255,255,.018);
-  -webkit-backdrop-filter:blur(2px) saturate(190%) contrast(115%);
-  backdrop-filter:blur(2px) saturate(190%) contrast(115%);
-  border:1px solid rgba(255,255,255,.22);
-  box-shadow:0 8px 35px rgba(0,0,0,.12),inset 0 1px 1px rgba(255,255,255,.25),inset 0 -1px 1px rgba(255,255,255,.08);
+  background:transparent!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  border:none!important;
+  box-shadow:none!important;
   touch-action:none;
 }
-.container::before{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(135deg,rgba(255,255,255,.13),transparent 35%,transparent 70%,rgba(255,255,255,.045));
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);
-}
+.container::before{content:none!important;display:none!important}
 .container>*{position:relative;z-index:1}
-
 .profile-icon{
   width:105px;height:105px;margin:0 auto 25px;display:flex;align-items:center;justify-content:center;
   border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.035));
@@ -93,7 +84,6 @@ h1{font-size:35px;font-weight:800;letter-spacing:2px;margin-bottom:12px}
 @keyframes rgb-shadow{0%,100%{box-shadow:0 0 12px rgba(255,0,85,.15)}50%{box-shadow:0 0 18px rgba(0,180,255,.18)}}
 .footer{margin-top:35px;color:rgba(255,255,255,.42);font-size:11px;letter-spacing:1px}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
-
 @media(max-width:480px){
   body{padding:18px}.container{padding:45px 23px;border-radius:26px}
   h1{font-size:31px}.profile-icon{width:90px;height:90px}.profile-icon i{font-size:36px}
@@ -105,7 +95,6 @@ h1{font-size:35px;font-weight:800;letter-spacing:2px;margin-bottom:12px}
 <div class="background-glow glow-one"></div>
 <div class="background-glow glow-two"></div>
 <div id="three-stage" aria-hidden="true"></div>
-
 <main class="container" id="main-card">
   <div class="profile-icon"><i class="fa-solid fa-user"></i></div>
   <h1 class="monoton-regular">MILAD</h1>
@@ -120,7 +109,6 @@ h1{font-size:35px;font-weight:800;letter-spacing:2px;margin-bottom:12px}
   </div>
   <div class="footer">© 2026 MILAD. ALL RIGHTS RESERVED.</div>
 </main>
-
 <canvas id="snow"></canvas>
 
 <script type="module">
@@ -133,7 +121,6 @@ const cardElement = document.getElementById('main-card');
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 100);
 camera.position.set(0, 0, 9);
-
 const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.7));
 renderer.setSize(innerWidth, innerHeight);
@@ -142,7 +129,6 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.2;
 renderer.setClearColor(0x000000, 0);
 stage.appendChild(renderer.domElement);
-
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 pmrem.dispose();
@@ -156,7 +142,6 @@ scene.add(light2);
 const rimLight = new THREE.PointLight(0x9bdcff, 18, 12);
 rimLight.position.set(0, 0, 4);
 scene.add(rimLight);
-
 function roundedRectangle(width, height, radius) {
   const x = -width/2, y = -height/2;
   const s = new THREE.Shape();
@@ -171,7 +156,6 @@ function roundedRectangle(width, height, radius) {
   s.quadraticCurveTo(x,y,x+radius,y);
   return s;
 }
-
 const glassMaterial = new THREE.MeshPhysicalMaterial({
   color:0xb9e5ff, metalness:0, roughness:0.035, transmission:1,
   thickness:0.85, ior:1.45, clearcoat:1, clearcoatRoughness:0.035,
@@ -184,7 +168,6 @@ let rotationX = -0.13, rotationY = -0.22;
 let targetX = rotationX, targetY = rotationY;
 let dragging = false, previousX = 0, previousY = 0;
 let fitScale = 1;
-
 function rebuildCard() {
   const pixelsPerUnit = innerHeight / (2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));
   /* offsetWidth/Height avoid distortion from the card's current 3D rotation. */
@@ -206,7 +189,6 @@ function rebuildCard() {
   cardMesh = new THREE.Mesh(geometry,glassMaterial);
   scene.add(cardMesh);
 }
-
 function updateFit() {
   cardElement.style.transform = 'none';
   const availableHeight = innerHeight - 54;
@@ -219,11 +201,11 @@ function updateFit() {
 function applyRotation() {
   cardElement.style.transform = `scale(${fitScale}) rotateX(${rotationX}rad) rotateY(${rotationY}rad) translateZ(24px)`;
   if (cardMesh) {
-    cardMesh.rotation.x = rotationX;
-    cardMesh.rotation.y = rotationY;
+    /* Match the WebGL glass orientation to the DOM card's screen-space rotation. */
+    cardMesh.rotation.x = -rotationX;
+cardMesh.rotation.y = rotationY;
   }
 }
-
 cardElement.addEventListener('pointerdown', e => {
   if (e.target.closest('a,button')) return;
   dragging = true;
@@ -243,7 +225,6 @@ function stopDrag(){dragging=false;}
 cardElement.addEventListener('pointerup',stopDrag);
 cardElement.addEventListener('pointercancel',stopDrag);
 cardElement.addEventListener('lostpointercapture',stopDrag);
-
 function onResize(){
   camera.aspect=innerWidth/innerHeight;
   camera.updateProjectionMatrix();
@@ -262,7 +243,6 @@ function animate(){
 }
 animate();
 </script>
-
 <script>
 /* Lightweight snow layer */
 const snowCanvas=document.getElementById('snow');
@@ -293,7 +273,6 @@ function animateSnow(){
 }
 window.addEventListener('resize',resizeSnow,{passive:true});
 resizeSnow();animateSnow();
-
 /* Prevent page zoom/scroll while keeping social links clickable. */
 document.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{
