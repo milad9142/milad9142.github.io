@@ -217,7 +217,7 @@ cardElement.addEventListener('pointermove', e => {
   if (!dragging) return;
   const dx = e.clientX-previousX, dy = e.clientY-previousY;
   targetY += dx*0.008;
-  targetX += dy*0.008;
+  targetX -= dy*0.008;
   targetX = THREE.MathUtils.clamp(targetX,-1.05,1.05);
   previousX=e.clientX; previousY=e.clientY;
 });
